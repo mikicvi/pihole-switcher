@@ -24,7 +24,7 @@
 <div
 	role="tablist"
 	aria-label={ariaLabel}
-	class="seg {stretch ? 'flex w-full' : 'inline-flex'} rounded-lg border p-0.5 {cls}"
+	class="seg {stretch ? 'flex w-full' : 'inline-flex'} rounded-lg border {cls}"
 	class:seg-stretch={stretch}
 	style="border-color: var(--border); background: var(--surface-2);"
 	style:--n={options.length}
@@ -37,7 +37,7 @@
 			aria-selected={option.value === value}
 			data-testid="segment-{String(option.value)}"
 			onclick={() => onchange(option.value)}
-			class="seg-btn rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] {stretch ? 'flex-1 justify-center' : ''}"
+			class="seg-btn rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] {stretch ? 'flex-1 justify-center max-[20rem]:px-0.5' : ''}"
 		>
 			{option.label}
 		</button>
@@ -50,7 +50,7 @@
 	 * selected index (`--i`) across a width of 1/var(--n) — a single spring
 	 * translateX, no JS animation and no measuring. The custom properties live
 	 * on the tablist because a button's own custom property is not visible to
-	 * the container's ::before. Insets match the 1px border + 2px padding so the
+	 * the container's ::before. Insets share the container padding so the
 	 * plate lands exactly on the segment it stands behind.
 	 *
 	 * Selected/unselected coloring is styled from [aria-selected] rather than an
@@ -58,15 +58,15 @@
 	 * branches.
 	 */
 	.seg {
+		--seg-pad: 0.125rem;
 		position: relative;
+		padding: var(--seg-pad);
 	}
 	.seg-stretch::before {
 		content: '';
 		position: absolute;
-		top: 2px;
-		bottom: 2px;
-		left: 2px;
-		width: calc((100% - 4px) / var(--n));
+		inset: var(--seg-pad) auto var(--seg-pad) var(--seg-pad);
+		width: calc((100% - 2 * var(--seg-pad)) / var(--n));
 		border-radius: var(--r-sm);
 		background: var(--surface);
 		box-shadow: var(--shadow-1), var(--hairline);

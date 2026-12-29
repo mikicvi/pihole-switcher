@@ -152,7 +152,7 @@
 			bind:value={newDomain}
 			placeholder="example.com"
 			aria-label="Domain to add"
-			class="add-input flex-1 px-3 py-2 text-sm"
+			class="add-input min-w-0 flex-1 px-3 py-2 text-sm"
 			style="background: var(--surface); border-color: var(--border); color: var(--text);"
 		/>
 		<button
@@ -179,9 +179,9 @@
 	     the sticky <thead>'s scrollport and stop it pinning. -->
 	<div class="list-wrap rounded-xl border" style="border-color: var(--border);">
 		<div class="list-toolbar flex items-center gap-3 border-b px-3 py-2" style="border-color: var(--border);">
-			<span class="search-field relative inline-flex w-full max-w-xs items-center">
+			<span class="search-field relative inline-flex min-w-0 w-full max-w-xs items-center">
 				<span class="search-glyph" aria-hidden="true">
-					<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+					<svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
 						<circle cx="6.8" cy="6.8" r="4.3"></circle>
 						<path d="M10.2 10.2 L13.6 13.6"></path>
 					</svg>
@@ -191,7 +191,7 @@
 					bind:value={filter}
 					placeholder="Search domains…"
 					aria-label="Search domains"
-					class="w-full rounded-md border py-1 pr-2 pl-7 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+					class="min-w-0 w-full rounded-md border py-1 pr-2 pl-7 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
 					style="background: var(--surface); border-color: var(--border); color: var(--text);"
 				/>
 			</span>
@@ -218,20 +218,22 @@
 			</p>
 		{:else}
 			<table class="w-full table-fixed text-sm">
+				<!-- Below 20rem the modification date sits under the domain. -->
 				<colgroup>
 					<col />
-					<col style="width: 104px;" />
-					<col style="width: 76px;" />
+					<col class="w-[6.5rem] max-[20rem]:hidden" />
+					<col class="w-[4.75rem]" />
 				</colgroup>
 				<thead class="list-head sticky" style="background: var(--surface-2);">
 					<tr>
 						<th class="px-3 py-2 text-left font-medium" style="color: var(--text-muted);">Domain</th>
-						<th class="px-3 py-2 text-left font-medium" style="color: var(--text-muted);">Modified</th>
+						<th class="px-3 py-2 text-left font-medium max-[20rem]:hidden" style="color: var(--text-muted);">Modified</th>
 						<th class="px-3 py-2 text-left font-medium" style="color: var(--text-muted);">Enabled</th>
 					</tr>
 				</thead>
 				<tbody>
 					{#each pageItems as d, i (d.domain)}
+						{@const modified = new Date(d.date_modified * 1000).toLocaleDateString()}
 						<!-- Full-row tap toggles the switch (bigger hit target on
 						     phones); the button stops propagation so a tap on the
 						     switch itself never double-fires. -->
@@ -241,9 +243,14 @@
 							style="border-color: var(--border);"
 							onclick={() => toggleEnabled(d)}
 						>
-							<td class="max-w-0 truncate px-3 py-2" title={d.domain}>{d.domain}</td>
-							<td class="px-3 py-2 tabular-nums" style="color: var(--text-muted);">
-								{new Date(d.date_modified * 1000).toLocaleDateString()}
+							<td class="max-w-0 px-3 py-2" title={d.domain}>
+								<span class="block truncate">{d.domain}</span>
+								<span class="block text-xs text-muted tabular-nums min-[20rem]:hidden">
+									<span class="sr-only">Modified </span>{modified}
+								</span>
+							</td>
+							<td class="px-3 py-2 tabular-nums max-[20rem]:hidden" style="color: var(--text-muted);">
+								{modified}
 							</td>
 							<td class="px-3 py-2">
 								<button
@@ -311,7 +318,7 @@
 		box-shadow: var(--ring), var(--shadow-1), var(--hairline);
 	}
 	.add-input {
-		border: 1px solid var(--border);
+		border: 0.0625rem solid var(--border);
 		border-right-width: 0;
 		border-top-left-radius: var(--r-md);
 		border-bottom-left-radius: var(--r-md);
@@ -338,14 +345,14 @@
 		}
 	}
 	.add-btn:focus-visible {
-		outline: 2px solid var(--accent);
-		outline-offset: 2px;
+		outline: 0.125rem solid var(--accent);
+		outline-offset: 0.125rem;
 	}
 
 	/* Search field: magnifier sits inside the input's own padding. */
 	.search-glyph {
 		position: absolute;
-		left: 8px;
+		left: 0.5rem;
 		display: grid;
 		place-items: center;
 		color: var(--text-muted);
@@ -369,8 +376,8 @@
 	.list-head {
 		top: var(--header-h);
 		z-index: 10;
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(0.5rem);
+		-webkit-backdrop-filter: blur(0.5rem);
 	}
 	.list-head th {
 		font-size: 0.72rem;
@@ -378,11 +385,11 @@
 		text-transform: uppercase;
 	}
 	.list-head tr {
-		box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--text) 10%, transparent);
+		box-shadow: inset 0 -0.0625rem 0 color-mix(in srgb, var(--text) 10%, transparent);
 	}
 
 	/*
-	 * Row hover: an accent wash + a 2px leading rail. `brightness()` washed the
+	 * Row hover: an accent wash + a thin leading rail. `brightness()` washed the
 	 * Latte rows out, so this mixes toward the accent instead and only animates
 	 * background-color (the row's inline zebra background is overridden here —
 	 * hover must win, hence no `:where()`).
@@ -398,7 +405,7 @@
 	@media (hover: hover) {
 		.row:hover {
 			background: color-mix(in srgb, var(--accent) 7%, transparent);
-			box-shadow: inset 2px 0 0 var(--accent);
+			box-shadow: inset 0.125rem 0 0 var(--accent);
 		}
 	}
 	/*
@@ -409,25 +416,20 @@
 	.sw {
 		position: relative;
 		display: inline-block;
-		width: 38px;
-		height: 22px;
-		border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+		width: 2.375rem;
+		height: 1.375rem;
+		border: 0.0625rem solid color-mix(in srgb, var(--text) 12%, transparent);
 		box-shadow: var(--hairline);
 		transition:
 			background-color 0.2s ease,
 			border-color 0.2s ease;
 	}
-	/* Invisible hit slop: the 38×22 track grows to a 44px-wide tap band with no
-	   visual change — same trick as .nav-link::after. `inset` resolves against
-	   .sw's padding box (36×20 inside the 1px border), so ±4px horizontally and
-	   −9/−12 vertically make the band exactly the row box: 44px wide × 41px tall.
-	   A 44px-tall band cannot fit a 41px row and stole taps from the neighbour —
-	   measured, a tap 3px above the switch toggled the row below. The row itself
-	   is also tappable, so this only widens the button's own target. */
+	/* Keep the enlarged target within its own row, even when font scaling
+	   rounds the track border and line box to different pixel boundaries. */
 	.sw::after {
 		content: '';
 		position: absolute;
-		inset: -9px -4px -12px -4px;
+		inset: -0.5rem -0.25rem -0.625rem;
 	}
 	.sw-on {
 		border-color: color-mix(in srgb, var(--good) 45%, transparent);
@@ -435,9 +437,9 @@
 	.sw-knob {
 		position: absolute;
 		top: 50%;
-		left: 1px;
-		width: 18px;
-		height: 18px;
+		left: 0.0625rem;
+		width: 1.125rem;
+		height: 1.125rem;
 		border-radius: 50%;
 		background: var(--text-muted);
 		box-shadow: var(--shadow-1);
@@ -450,13 +452,13 @@
 		/* Ink, not the vivid accent: --good on the --good-soft track is 2.6:1,
 		   under even the 3:1 bar for a graphic. */
 		background: var(--good-ink);
-		/* 38px track − 1px padding ×2 − 18px knob = 18px of travel. */
-		transform: translateY(-50%) translateX(18px);
+		/* The knob travels its own width. */
+		transform: translateY(-50%) translateX(100%);
 	}
 
 	/* Pagination chips: raised surface-2 pills with the inner highlight. */
 	.page-chip {
-		padding: 6px 12px;
+		padding: 0.375rem 0.75rem;
 		border-radius: var(--r-sm);
 		/* Base color lives here, not inline: an inline `style` attribute would
 		   outrank the :hover wash below and silently kill it. */

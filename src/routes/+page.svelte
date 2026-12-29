@@ -412,7 +412,7 @@
 
 	/*
 	 * Hero card: the .card recipe (app.css) plus a state-tinted identity — a
-	 * 2px rail across the top edge and a soft radial wash behind the content,
+	 * thin rail across the top edge and a soft radial wash behind the content,
 	 * both driven by --tint, which the markup sets inline from the blocking
 	 * state. The wash is a background layer, not an overlay pseudo-element, so
 	 * it can never paint over the text. All of it lives on the CARD, never
@@ -432,7 +432,7 @@
 		content: '';
 		position: absolute;
 		inset: 0 0 auto 0;
-		height: 2px;
+		height: 0.125rem;
 		background: linear-gradient(90deg, transparent, var(--tint) 25%, var(--tint) 75%, transparent);
 	}
 
@@ -442,11 +442,11 @@
 		letter-spacing: 0.04em;
 	}
 
-	/* Hero countdown: 34–40px, tabular, with a per-second opacity tick. The
+	/* Hero countdown: tabular numerals, with a per-second opacity tick. The
 	   span is re-keyed on the value, so the animation replays each second with
 	   no JS-driven transition. */
 	.countdown {
-		font-size: clamp(34px, 9vw, 40px);
+		font-size: clamp(2.125rem, 9vw, 2.5rem);
 		line-height: 1.05;
 		letter-spacing: -0.02em;
 		font-variant-numeric: tabular-nums;
@@ -468,7 +468,7 @@
 	}
 
 	.progress-fill {
-		box-shadow: 0 0 12px color-mix(in srgb, var(--bad) 45%, transparent);
+		box-shadow: 0 0 0.75rem color-mix(in srgb, var(--bad) 45%, transparent);
 	}
 
 	/* Hero actions: Pause is the destructive primary (bad wash + glow), Resume
@@ -482,8 +482,8 @@
 		background: var(--bad-soft);
 		color: var(--bad-ink);
 		box-shadow:
-			0 0 0 1px color-mix(in srgb, var(--bad) 22%, transparent),
-			0 0 0 3px var(--glow-bad),
+			0 0 0 0.0625rem color-mix(in srgb, var(--bad) 22%, transparent),
+			0 0 0 0.1875rem var(--glow-bad),
 			var(--hairline);
 		transition:
 			box-shadow 0.15s ease,
@@ -495,8 +495,8 @@
 			   the dark pair to 3.6:1. 10% keeps 5.9:1 light / 4.5:1 dark. */
 			background: color-mix(in srgb, var(--bad) 10%, var(--bad-soft));
 			box-shadow:
-				0 0 0 1px color-mix(in srgb, var(--bad) 35%, transparent),
-				0 0 0 3px var(--glow-bad),
+				0 0 0 0.0625rem color-mix(in srgb, var(--bad) 35%, transparent),
+				0 0 0 0.1875rem var(--glow-bad),
 				var(--shadow-2),
 				var(--hairline);
 		}
@@ -509,8 +509,8 @@
 		background: var(--good-soft);
 		color: var(--good-ink);
 		box-shadow:
-			0 0 0 1px color-mix(in srgb, var(--good) 22%, transparent),
-			0 0 0 3px var(--glow-good),
+			0 0 0 0.0625rem color-mix(in srgb, var(--good) 22%, transparent),
+			0 0 0 0.1875rem var(--glow-good),
 			var(--hairline);
 		transition:
 			box-shadow 0.15s ease,
@@ -520,8 +520,8 @@
 		.resume-btn:not(:disabled):hover {
 			background: color-mix(in srgb, var(--good) 18%, var(--good-soft));
 			box-shadow:
-				0 0 0 1px color-mix(in srgb, var(--good) 35%, transparent),
-				0 0 0 3px var(--glow-good),
+				0 0 0 0.0625rem color-mix(in srgb, var(--good) 35%, transparent),
+				0 0 0 0.1875rem var(--glow-good),
 				var(--shadow-2),
 				var(--hairline);
 		}
@@ -530,13 +530,13 @@
 		box-shadow: var(--ring), var(--hairline);
 	}
 
-	/* Desktop (≥1024px): status/pause card left (~2fr), tabs + chart right
+	/* Desktop (≥64rem): status/pause card left (~2fr), tabs + chart right
 	   (~3fr); the chip row stays full-width beneath the tabs inside the
 	   chart column. Mobile is a plain stacked block. */
 	.dash-grid {
 		display: block;
 	}
-	@media (min-width: 1024px) {
+	@media (min-width: 64rem) {
 		.dash-grid {
 			display: grid;
 			grid-template-columns: 2fr 3fr;
@@ -575,8 +575,8 @@
 		left: 0.4rem;
 		right: 0.4rem;
 		bottom: 0;
-		height: 2px;
-		border-radius: 1px;
+		height: 0.125rem;
+		border-radius: 0.0625rem;
 		/* Ink, not the vivid accent: --good on the card is 3.0:1, under the 3:1
 		   bar for a graphic. */
 		background: var(--good-ink);
@@ -597,10 +597,10 @@
 		pointer-events: none;
 	}
 	.p2r-spinner {
-		width: 20px;
-		height: 20px;
+		width: 1.25rem;
+		height: 1.25rem;
 		border-radius: 50%;
-		border: 2px solid var(--border);
+		border: 0.125rem solid var(--border);
 		border-top-color: var(--accent);
 		box-shadow: var(--shadow-1);
 		animation:
@@ -636,22 +636,22 @@
 		content: '';
 		position: absolute;
 		inset: 0 auto 0 0;
-		width: 3px;
+		width: 0.1875rem;
 		background: var(--bad);
 	}
 	.error-banner-text {
 		display: inline-flex;
 		align-items: center;
-		gap: 8px;
+		gap: 0.5rem;
 	}
 	.error-glyph {
 		display: grid;
 		place-items: center;
-		width: 18px;
-		height: 18px;
+		width: 1.125rem;
+		height: 1.125rem;
 		flex-shrink: 0;
 		border-radius: 50%;
-		font-size: 12px;
+		font-size: 0.75rem;
 		font-weight: 700;
 		/* bad-ink as the fill, bad-soft as the glyph: 6.8:1 light / 5.4:1 dark,
 		   where vivid --bad only reached 3.95:1 light. */
@@ -659,7 +659,7 @@
 		color: var(--bad-soft);
 	}
 	.ghost-btn {
-		padding: 4px 12px;
+		padding: 0.25rem 0.75rem;
 		border-radius: var(--r-sm);
 		font-size: 0.8rem;
 		font-weight: 600;
@@ -667,7 +667,7 @@
 		/* The fill mixes toward --surface, not transparent: over the banner's own
 		   bad wash a transparent mix leaves the dark pair at 4.4:1. */
 		background: color-mix(in srgb, var(--bad) 12%, var(--surface));
-		border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent);
+		border: 0.0625rem solid color-mix(in srgb, var(--bad) 40%, transparent);
 		transition: background-color 0.15s ease;
 	}
 	@media (hover: hover) {
@@ -676,7 +676,7 @@
 		}
 	}
 	.ghost-btn:focus-visible {
-		outline: 2px solid var(--accent);
-		outline-offset: 2px;
+		outline: 0.125rem solid var(--accent);
+		outline-offset: 0.125rem;
 	}
 </style>

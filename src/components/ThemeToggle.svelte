@@ -91,7 +91,7 @@
 
 <style>
 	/*
-	 * A 36px dial: glass plate + inner top highlight, glyph centred. Hover
+	 * A 2.25rem dial: glass plate + inner top highlight, glyph centred. Hover
 	 * rotates/scales the glyph only (transform — compositor-cheap); the press
 	 * scale from app.css still wins because `button:not(:disabled):active`
 	 * out-specifies `:hover` here.
@@ -100,14 +100,14 @@
 		/* Never let the flex row squash the dial into an oval at narrow
 		   widths; the tabs give way instead. */
 		flex-shrink: 0;
-		width: 36px;
-		height: 36px;
+		width: 2.25rem;
+		height: 2.25rem;
 		display: grid;
 		place-items: center;
 		border-color: var(--border);
 		background: var(--glass);
-		backdrop-filter: blur(10px);
-		-webkit-backdrop-filter: blur(10px);
+		backdrop-filter: blur(0.625rem);
+		-webkit-backdrop-filter: blur(0.625rem);
 		color: var(--text);
 		box-shadow: var(--shadow-1), var(--hairline);
 		transition:

@@ -21,7 +21,7 @@
 	 */
 	interface Props {
 		domains: TopDomain[];
-		/** Maximum pixel size (default 420); shrinks to fit via --pie-max. */
+		/** Fallback diameter at the default 16px font size. */
 		size?: number;
 		/** Entrance animation duration in ms (default 900). */
 		duration?: number;
@@ -228,7 +228,7 @@
 		class="pie-box"
 		role="img"
 		aria-label="Pie chart of {domains.length} domains"
-		style="width: min(100%, var(--pie-max, {size}px)); aspect-ratio: 1 / 1;"
+		style="width: min(100%, var(--pie-max, {size / 16}rem)); aspect-ratio: 1 / 1;"
 	>
 		<canvas bind:this={canvas} aria-hidden="true"></canvas>
 	</div>
@@ -239,7 +239,7 @@
 	.pie-root {
 		display: flex;
 		flex-direction: column;
-		gap: 16px;
+		gap: 1rem;
 	}
 	/* Same max-width as the pie box, so the chips and the chart form one
 	   centered column. A legend wider than the pie leaves a dead band on both
@@ -248,22 +248,26 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 8px 10px;
+		gap: 0.5rem 0.625rem;
 		list-style: none;
-		max-width: var(--pie-max, 420px);
+		max-width: var(--pie-max, 26.25rem);
 		margin: 0 auto;
 		padding: 0;
+	}
+	.pie-legend li,
+	.pie-legend-chip {
+		max-width: 100%;
 	}
 	.pie-legend-chip {
 		display: inline-flex;
 		align-items: center;
-		gap: 7px;
-		padding: 4px 10px;
-		border-radius: 999px;
-		border: 1px solid var(--border);
+		gap: 0.4375rem;
+		padding: 0.25rem 0.625rem;
+		border-radius: 100rem;
+		border: 0.0625rem solid var(--border);
 		background: var(--surface-2);
 		box-shadow: var(--hairline);
-		font-size: 12.5px;
+		font-size: 0.78125rem;
 		font-family: inherit;
 		color: var(--text-muted);
 		cursor: pointer;
@@ -281,15 +285,15 @@
 			color: var(--text);
 			border-color: color-mix(in srgb, var(--accent) 60%, transparent);
 			box-shadow: var(--shadow-1), var(--hairline);
-			transform: translateY(-1px);
+			transform: translateY(-0.0625rem);
 		}
 	}
 	.pie-legend-chip:active {
 		transform: scale(0.97);
 	}
 	.pie-legend-chip:focus-visible {
-		outline: 2px solid var(--accent);
-		outline-offset: 1px;
+		outline: 0.125rem solid var(--accent);
+		outline-offset: 0.0625rem;
 	}
 	.pie-legend-chip-off {
 		opacity: 0.45;
@@ -298,16 +302,16 @@
 		text-decoration: line-through;
 	}
 	.pie-legend-dot {
-		width: 10px;
-		height: 10px;
-		border-radius: 3px;
+		width: 0.625rem;
+		height: 0.625rem;
+		border-radius: 0.1875rem;
 		flex-shrink: 0;
 		/* Inner ring: pale pie colors stay legible on a pale chip (and vice
 		   versa) without changing the dot's fill. */
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 22%, transparent);
+		box-shadow: inset 0 0 0 0.0625rem color-mix(in srgb, var(--text) 22%, transparent);
 	}
 	.pie-legend-text {
-		max-width: 220px;
+		max-width: 13.75rem;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;

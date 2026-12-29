@@ -12,14 +12,14 @@
 	}
 </script>
 
-<div role="tablist" aria-label="Primary" class="flex items-center gap-1">
+<div role="tablist" aria-label="Primary" class="flex items-center gap-1 max-[20rem]:basis-full max-[20rem]:justify-center">
 	{#each tabs as tab}
 		<a
 			href={tab.href}
 			role="tab"
 			aria-selected={isActive(tab.href)}
 			data-testid={tab.testid}
-			class="nav-link whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors max-[540px]:px-2.5 max-[420px]:px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+			class="nav-link whitespace-nowrap rounded-md py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
 			class:nav-link-active={isActive(tab.href)}
 			style={
 				isActive(tab.href)
@@ -34,13 +34,15 @@
 
 <style>
 	/*
-	 * Invisible hit-slop: the tab's hit area grows to a 44px-tall band centred
+	 * Invisible hit-slop: the tab's hit area grows to a 2.75rem-tall band centred
 	 * on the link (WCAG 2.5.8) without any visual size change — the pill and
 	 * focus ring keep their current dimensions, the pseudo-element is
 	 * transparent. (::after is reserved for this; the underline uses ::before.)
 	 */
 	.nav-link {
+		--nav-inset: 0.75rem;
 		position: relative;
+		padding-inline: var(--nav-inset);
 	}
 	.nav-link::after {
 		content: '';
@@ -48,25 +50,18 @@
 		left: 0;
 		right: 0;
 		top: 50%;
-		height: 44px;
+		height: 2.75rem;
 		transform: translateY(-50%);
 	}
-	/* Spring underline: scaleX with overshoot, anchored at the left edge.
-	   The inset mirrors the link's own padding at every breakpoint (a custom
-	   property, so the underline is exactly as wide as the text box instead of
-	   4px wider than it) and the color is the accent INK so the underline and
-	   the word read as one family. */
-	.nav-link {
-		--nav-inset: 0.75rem; /* px-3 */
-	}
-	@media (max-width: 540px) {
+	/* The underline follows the link padding at each breakpoint. */
+	@media (width < 35rem) {
 		.nav-link {
-			--nav-inset: 0.625rem; /* max-[540px]:px-2.5 */
+			--nav-inset: 0.625rem;
 		}
 	}
-	@media (max-width: 420px) {
+	@media (width < 26.25rem) {
 		.nav-link {
-			--nav-inset: 0.5rem; /* max-[420px]:px-2 */
+			--nav-inset: 0.5rem;
 		}
 	}
 	.nav-link::before {
@@ -74,9 +69,9 @@
 		position: absolute;
 		left: var(--nav-inset);
 		right: var(--nav-inset);
-		bottom: 3px;
-		height: 2px;
-		border-radius: 1px;
+		bottom: 0.1875rem;
+		height: 0.125rem;
+		border-radius: 0.0625rem;
 		background: var(--accent-ink);
 		transform: scaleX(0);
 		transform-origin: left center;
@@ -86,7 +81,7 @@
 		transform: scaleX(1);
 	}
 	.nav-link-active {
-		border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+		border: 0.0625rem solid color-mix(in srgb, var(--accent) 32%, transparent);
 		box-shadow: var(--shadow-1);
 	}
 	@media (hover: hover) {

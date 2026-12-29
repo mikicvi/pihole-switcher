@@ -45,13 +45,13 @@
 		content: '';
 		position: absolute;
 		inset: 0 auto 0 0;
-		width: 3px;
+		width: 0.1875rem;
 		background: currentColor;
 	}
 	@keyframes toast-in {
 		from {
 			opacity: 0;
-			transform: translateY(8px);
+			transform: translateY(0.5rem);
 		}
 		to {
 			opacity: 1;
