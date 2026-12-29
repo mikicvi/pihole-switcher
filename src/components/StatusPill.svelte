@@ -113,14 +113,14 @@
 		position: relative;
 		display: inline-flex;
 		align-items: center;
-		gap: 7px;
-		padding: 5px 12px 5px 9px;
-		border-radius: 999px;
-		border: 1px solid var(--border);
+		gap: 0.4375rem;
+		padding: 0.3125rem 0.75rem 0.3125rem 0.5625rem;
+		border-radius: 100rem;
+		border: 0.0625rem solid var(--border);
 		/* Glass: translucent surface + blur so header content ghosts through. */
 		background: var(--glass);
-		backdrop-filter: blur(10px);
-		-webkit-backdrop-filter: blur(10px);
+		backdrop-filter: blur(0.625rem);
+		-webkit-backdrop-filter: blur(0.625rem);
 		box-shadow: var(--shadow-1), var(--hairline);
 		font-size: 0.75rem;
 		font-weight: 600;
@@ -137,14 +137,14 @@
 		}
 	}
 	a.status-pill:focus-visible {
-		outline: 2px solid var(--accent);
-		outline-offset: 1px;
+		outline: 0.125rem solid var(--accent);
+		outline-offset: 0.0625rem;
 	}
 	.pill-dot {
 		position: absolute;
-		left: 9px;
-		width: 8px;
-		height: 8px;
+		left: 0.5625rem;
+		width: 0.5rem;
+		height: 0.5rem;
 		border-radius: 50%;
 		background: var(--text-muted);
 		transition:
@@ -156,17 +156,17 @@
 		   under even the 3:1 bar for a graphic. */
 		background: var(--good-ink);
 		/* Real glow: a spread ring in the state color, not just a fill. */
-		box-shadow: 0 0 0 3px var(--glow-good);
+		box-shadow: 0 0 0 0.1875rem var(--glow-good);
 	}
 	.pill-dot.dot-paused {
 		background: var(--warn-ink);
-		box-shadow: 0 0 0 3px var(--glow-warn);
+		box-shadow: 0 0 0 0.1875rem var(--glow-warn);
 	}
 	/* Slow breathing halo behind the active dot. */
 	.pill-dot.dot-active::after {
 		content: '';
 		position: absolute;
-		inset: -4px;
+		inset: -0.25rem;
 		border-radius: 50%;
 		background: var(--good);
 		opacity: 0;
@@ -174,18 +174,17 @@
 	}
 	.pill-ring {
 		position: absolute;
-		left: 6px;
-		width: 14px;
-		height: 14px;
+		left: 0.375rem;
+		width: 0.875rem;
+		height: 0.875rem;
 		border-radius: 50%;
-		/* Keep only the outer 2px as the visible ring. */
-		-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-		mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+		/* Keep only the outer edge of the ring. */
+		-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 0.15625rem), #000 calc(100% - 0.125rem));
+		mask: radial-gradient(farthest-side, transparent calc(100% - 0.15625rem), #000 calc(100% - 0.125rem));
 	}
 	.pill-word {
-		/* Dot ends at 17px (left 9 + 8px wide); 14px of padding leaves a
-		   visible gap so the spring pop never crowds the label. */
-		padding-left: 14px;
+		/* Leave room for the dot to grow during its spring animation. */
+		padding-left: 0.875rem;
 	}
 	@keyframes pill-breathe {
 		0%,

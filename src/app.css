@@ -75,33 +75,33 @@
 	--pie-8: #8839ef;
 	--pie-9: #ea76cb;
 	--pie-10: #7287fd;
-	/* Pie diameter: fills the card on phones, capped at 420px from tablet up.
+	/* Pie diameter: fills the card on phones, capped at 26.25rem on wider screens.
 	   Fluid rather than a per-breakpoint constant so the pie never sits
 	   stranded inside a much wider legend row. */
-	--pie-max: min(100%, 420px);
+	--pie-max: min(100%, 26.25rem);
 
 	/* Elevation + geometry (see the .card recipe below). */
-	--r-sm: 8px;
-	--r-md: 12px;
-	--r-lg: 16px;
+	--r-sm: 0.5rem;
+	--r-md: 0.75rem;
+	--r-lg: 1rem;
 	/* Light-mode shadows are ink-tinted, never black: black under Latte reads
 	   as mud on the light card surfaces. */
-	--shadow-1: 0 1px 2px color-mix(in srgb, var(--text) 22%, transparent);
+	--shadow-1: 0 0.0625rem 0.125rem color-mix(in srgb, var(--text) 22%, transparent);
 	--shadow-2:
-		0 2px 6px -1px color-mix(in srgb, var(--text) 22%, transparent),
-		0 8px 24px -12px color-mix(in srgb, var(--text) 22%, transparent);
-	--shadow-3: 0 12px 40px -12px color-mix(in srgb, var(--text) 22%, transparent);
-	--hairline: inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent);
-	--ring: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+		0 0.125rem 0.375rem -0.0625rem color-mix(in srgb, var(--text) 22%, transparent),
+		0 0.5rem 1.5rem -0.75rem color-mix(in srgb, var(--text) 22%, transparent);
+	--shadow-3: 0 0.75rem 2.5rem -0.75rem color-mix(in srgb, var(--text) 22%, transparent);
+	--hairline: inset 0 0.0625rem 0 color-mix(in srgb, var(--text) 8%, transparent);
+	--ring: 0 0 0 0.1875rem color-mix(in srgb, var(--accent) 28%, transparent);
 	--glass: color-mix(in srgb, var(--surface) 62%, transparent);
-	/* Glow tints: consumed as `0 0 0 3px var(--glow-*)` spread rings. */
+	/* Glow tints for the spread rings on status dots and action buttons. */
 	--glow-good: color-mix(in srgb, var(--good) 22%, transparent);
 	--glow-warn: color-mix(in srgb, var(--warn) 22%, transparent);
 	--glow-bad: color-mix(in srgb, var(--bad) 22%, transparent);
 	/* Signature spring: overshoot; every micro-motion reuses it. */
 	--spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-	/* Sticky header height — the filter table's sticky <thead> offsets by it. */
-	--header-h: 57px;
+	/* The header and sticky table head share one height, including the border. */
+	--header-h: 3.5625rem;
 }
 
 .dark {
@@ -141,25 +141,27 @@
 	--pie-8: #b4befe;
 	--pie-9: #f5c2e7;
 	--pie-10: #cba6f7;
-	--pie-max: min(100%, 420px);
 
-	/* Same geometry, black-based shadows: ink here is nearly white. */
-	--r-sm: 8px;
-	--r-md: 12px;
-	--r-lg: 16px;
-	--shadow-1: 0 1px 2px rgba(0, 0, 0, 0.18);
+	/* Black-based shadows: ink here is nearly white. */
+	--shadow-1: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.18);
 	--shadow-2:
-		0 2px 6px -1px rgba(0, 0, 0, 0.22),
-		0 8px 24px -12px rgba(0, 0, 0, 0.3);
-	--shadow-3: 0 12px 40px -12px rgba(0, 0, 0, 0.45);
-	--hairline: inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent);
-	--ring: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+		0 0.125rem 0.375rem -0.0625rem rgba(0, 0, 0, 0.22),
+		0 0.5rem 1.5rem -0.75rem rgba(0, 0, 0, 0.3);
+	--shadow-3: 0 0.75rem 2.5rem -0.75rem rgba(0, 0, 0, 0.45);
+	--hairline: inset 0 0.0625rem 0 color-mix(in srgb, var(--text) 8%, transparent);
+	--ring: 0 0 0 0.1875rem color-mix(in srgb, var(--accent) 28%, transparent);
 	--glass: color-mix(in srgb, var(--surface) 62%, transparent);
 	--glow-good: color-mix(in srgb, var(--good) 22%, transparent);
 	--glow-warn: color-mix(in srgb, var(--warn) 22%, transparent);
 	--glow-bad: color-mix(in srgb, var(--bad) 22%, transparent);
 	--spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-	--header-h: 57px;
+}
+
+/* Below 20rem the primary tabs get their own row. */
+@media (width < 20rem) {
+	:root {
+		--header-h: 5.5625rem;
+	}
 }
 
 html {
@@ -189,7 +191,7 @@ body {
 	margin: 0;
 	min-height: 100vh;
 	/* Ambient canvas: two large accent-tinted washes (top-left / bottom-right)
-	   plus a 1px dot grid at 2.5% alpha, over the plain --bg fill. Fixed and
+	   plus a dot grid at 2.5% alpha, over the plain --bg fill. Fixed and
 	   never animated — depth, not wallpaper. --bg stays the base fill so the
 	   theme-color meta still matches the canvas. */
 	background:
@@ -203,8 +205,8 @@ body {
 			color-mix(in srgb, var(--accent) 6%, transparent),
 			transparent 70%
 		),
-		radial-gradient(color-mix(in srgb, var(--text) 2.5%, transparent) 1px, transparent 1px)
-			0 0 / 22px 22px,
+		radial-gradient(color-mix(in srgb, var(--text) 2.5%, transparent) 0.0625rem, transparent 0.0625rem)
+			0 0 / 1.375rem 1.375rem,
 		var(--bg);
 	background-attachment: fixed;
 	background-repeat: no-repeat, no-repeat, repeat, no-repeat;
@@ -226,14 +228,14 @@ h3 {
 /*
  * iOS Safari auto-zooms the viewport in when a focused input's font is under
  * 16px (and doesn't reliably zoom back out on blur). On phones, all form
- * controls are 16px so the keyboard never triggers a zoom at all. Desktop
+ * controls use at least 16px so the keyboard never triggers a zoom at all. Desktop
  * keeps the smaller, denser text.
  */
-@media (max-width: 767px) {
+@media (width < 48rem) {
 	input,
 	select,
 	textarea {
-		font-size: 16px;
+		font-size: max(1rem, 16px);
 	}
 }
 
@@ -253,14 +255,14 @@ h3 {
 }
 
 /*
- * One-time entrance: fade + 6px rise. `backwards` holds the hidden state
+ * One-time entrance: fade + short rise. `backwards` holds the hidden state
  * during the stagger delay so blocks appear in sequence (40ms apart) instead
  * of all at once. It runs on mount only — polling never re-triggers it.
  */
 @keyframes rise {
 	from {
 		opacity: 0;
-		transform: translateY(6px);
+		transform: translateY(0.375rem);
 	}
 	to {
 		opacity: 1;
@@ -275,7 +277,7 @@ h3 {
 /* Card elevation recipe: border + layered shadow + inner top highlight. */
 .card {
 	position: relative;
-	border: 1px solid var(--border);
+	border: 0.0625rem solid var(--border);
 	border-radius: var(--r-lg);
 	background: var(--surface);
 	box-shadow: var(--shadow-2), var(--hairline);
@@ -286,7 +288,7 @@ h3 {
 
 @media (hover: hover) {
 	.card:hover {
-		transform: translateY(-1px);
+		transform: translateY(-0.0625rem);
 		box-shadow: var(--shadow-3), var(--hairline);
 	}
 }
@@ -297,8 +299,8 @@ h3 {
  * components' own focus-visible rules always win.
  */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 2px;
+	outline: 0.125rem solid var(--accent);
+	outline-offset: 0.125rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -9,7 +9,7 @@
 		blocking: boolean | null;
 		pauseRemaining?: number | null;
 		pauseTotal?: number | null;
-		/** Desktop two-column dashboard widens the shell to 1100px at ≥1024px. */
+		/** Desktop two-column dashboard widens the shell at 64rem. */
 		wide?: boolean;
 		children: Snippet;
 	}
@@ -24,40 +24,36 @@
 	}: Props = $props();
 
 	const widthClass = $derived(
-		wide ? 'max-w-[720px] min-[1024px]:max-w-[1100px]' : 'max-w-[720px]'
+		wide ? 'max-w-[45rem] lg:max-w-[68.75rem]' : 'max-w-[45rem]'
 	);
 </script>
 
 <div class="min-h-screen flex flex-col">
 	<header
-		class="shell-header sticky top-0 z-20 border-b backdrop-blur-md"
+		class="shell-header sticky top-0 z-20 h-[var(--header-h)] border-b backdrop-blur-md"
 		style="background: color-mix(in srgb, var(--bg) 80%, transparent); border-color: var(--border);"
 	>
-		<!-- Fixed 56px row (+1px border = the 57px --header-h the sticky table
-		     head offsets by), so the glass header never changes height when the
-		     wordmark appears or the tabs wrap. Tightening steps down in two
-		     stages so the row never overflows horizontally: below 540px the
-		     wordmark is already hidden and gaps/padding shrink; below 420px the
-		     tabs and the row tighten further; below 360px the logo plate goes
-		     too — on a 320px screen the tabs, the status pill and the theme dial
-		     carry information, the plate does not. -->
+		<!-- Hide the wordmark and logo in stages as the available space shrinks.
+		     On very narrow screens the tabs take the first row. -->
 		<div
-			class="mx-auto flex h-14 {widthClass} items-center gap-3 px-4 max-[540px]:gap-2 max-[540px]:px-3 max-[420px]:gap-1.5 max-[420px]:px-2.5"
+			class="mx-auto flex h-full {widthClass} items-center gap-3 px-4
+				max-[35rem]:gap-2 max-[35rem]:px-3 max-[26.25rem]:gap-1.5 max-[26.25rem]:px-2.5
+				max-[23.5rem]:gap-1 max-[20rem]:flex-wrap max-[20rem]:justify-center max-[20rem]:gap-y-0"
 		>
 			<span
-				class="logo-plate grid h-10 w-10 shrink-0 place-items-center rounded-xl max-[360px]:hidden"
+				class="logo-plate grid h-10 w-10 shrink-0 place-items-center rounded-xl max-[23.5rem]:hidden"
 				style="background: var(--surface-2);"
 			>
 				<img src="/pihole.png" alt="Pi-hole logo" class="h-8 w-8" />
 			</span>
 			<span
-				class="wordmark hidden whitespace-nowrap text-base font-semibold tracking-tight min-[540px]:inline"
+				class="wordmark hidden whitespace-nowrap text-base font-semibold tracking-tight min-[35rem]:inline"
 			>
 				<span style="color: var(--text);">pihole</span><span
 					style="color: var(--text-muted);"
 				>-switcher</span>
 			</span>
-			<span class="flex-1"></span>
+			<span class="flex-1 max-[20rem]:hidden"></span>
 			<NavTabs />
 			<StatusPill
 				blocking={blocking}
@@ -85,7 +81,7 @@
 	/*
 	 * Header depth. The 1px border-b is the static fallback (Safari has no
 	 * scroll-linked animations); where `animation-timeline: scroll()` exists,
-	 * a hairline gradient + --shadow-1 fade in over the first 24px of scroll.
+	 * a hairline gradient + --shadow-1 fade in over the first 1.5rem of scroll.
 	 * Opacity-only, so the compositor does the work — no scroll listener, no
 	 * rAF, nothing to cost a Raspberry Pi.
 	 */
@@ -94,8 +90,8 @@
 		position: absolute;
 		left: 0;
 		right: 0;
-		bottom: -1px;
-		height: 1px;
+		bottom: -0.0625rem;
+		height: 0.0625rem;
 		background: linear-gradient(
 			90deg,
 			transparent,
@@ -111,7 +107,7 @@
 		.shell-header::after {
 			animation: header-hairline 1ms linear both;
 			animation-timeline: scroll(root);
-			animation-range: 0 24px;
+			animation-range: 0 1.5rem;
 		}
 	}
 	@keyframes header-hairline {
@@ -134,6 +130,6 @@
 	}
 
 	.shell-footer {
-		border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+		border-top: 0.0625rem solid color-mix(in srgb, var(--border) 70%, transparent);
 	}
 </style>
